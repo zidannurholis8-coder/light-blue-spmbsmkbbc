@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMK Budi Bakti Ciwidey</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          nunito: ['Nunito', 'sans-serif'],
+          poppins: ['Poppins', 'sans-serif'],
+        },
+        colors: {
+          'blue-brand': '#2563eb',
+          'blue-dark': '#1d4ed8',
+          'blue-light': '#bfdbfe',
+          'blue-bg': '#eff6ff',
+          'purple-brand': '#5b21b6',
+          'purple-btn': '#4f46e5',
+          'brand-black': '#0f0f0f',
+          'brand-gray': '#6b7280',
+          'brand-border': '#111827',
+        },
+        backgroundImage: {
+          'hex-pattern': "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='69.3'%3E%3Cpolygon points='40,0 80,20 80,60 40,80 0,60 0,20' fill='none' stroke='%232563eb' stroke-width='1.5'/%3E%3Crect x='22' y='16' width='36' height='36' rx='3' fill='none' stroke='%232563eb' stroke-width='1'/%3E%3C/svg%3E\")",
+          'hex-bg-pattern': "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='86.6'%3E%3Cpolygon points='50,0 100,25 100,75 50,100 0,75 0,25' fill='none' stroke='%232563eb' stroke-width='2'/%3E%3Crect x='30' y='20' width='40' height='40' rx='4' fill='none' stroke='%232563eb' stroke-width='1.5'/%3E%3C/svg%3E\")",
+        },
+        backgroundSize: {
+          '60px': '60px',
+          '80px': '80px',
+        },
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Nunito', sans-serif; }
+
+  .hex-bg {
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='86.6'%3E%3Cpolygon points='50,0 100,25 100,75 50,100 0,75 0,25' fill='none' stroke='%232563eb' stroke-width='2'/%3E%3Crect x='30' y='20' width='40' height='40' rx='4' fill='none' stroke='%232563eb' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-size: 80px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hex-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='69.3'%3E%3Cpolygon points='40,0 80,20 80,60 40,80 0,60 0,20' fill='none' stroke='%232563eb' stroke-width='1.5'/%3E%3Crect x='22' y='16' width='36' height='36' rx='3' fill='none' stroke='%232563eb' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .slider-track { transition: transform 0.5s ease; }
+
+  .hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .dot { transition: width 0.3s, background 0.3s; }
+  .dot.active { background: #2563eb; width: 14px; }
+
+  .footer-socials a:hover { color: #2563eb; transform: scale(1.1); }
+
+  @media (min-width: 768px) {
+    .hamburger { display: none; }
+    .nav-menu-mobile { display: none !important; }
+    .desktop-nav { display: flex !important; }
+  }
+</style>
+</head>
+<body class="bg-[#f0f4ff] text-[#0f0f0f] overflow-x-hidden text-base">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-[100] bg-white px-4 py-[10px] flex items-center justify-between shadow-[0_2px_8px_rgba(0,0,0,0.06)] gap-[10px]">
+  <div class="flex items-center gap-[6px] border-2 border-[#111827] rounded-xl px-2 py-[6px] bg-white flex-shrink-0">
+    <div class="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center border border-gray-200 flex-shrink-0">
+      <img src="images/logo/BBC.png" alt="SMK Budi Bakti" class="w-8 h-8 object-contain rounded-md">
+    </div>
+    <div class="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center border border-gray-200 flex-shrink-0">
+      <img src="images/logo/BDP.png" alt="Jurusan BDP" class="w-8 h-8 object-contain rounded-md">
+    </div>
+    <div class="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center border border-gray-200 flex-shrink-0">
+      <img src="images/logo/rpl-logo.png" alt="Jurusan RPL" class="w-8 h-8 object-contain rounded-md">
+    </div>
+    <div class="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center border border-gray-200 flex-shrink-0">
+      <img src="images/logo/DKV.png" alt="Jurusan DKV" class="w-8 h-8 object-contain rounded-md">
+    </div>
+  </div>
+
+  <div class="font-poppins font-extrabold text-[11px] md:text-[18px] text-[#7c3aed] text-center leading-[1.1] max-w-[140px] md:max-w-[220px] flex-shrink-0">SMK BUDI BAKTI CIWIDEY</div>
+
+  <!-- Desktop Nav -->
+  <nav class="desktop-nav hidden gap-6 items-center">
+    <a href="#beranda" class="font-bold text-[#0f0f0f] no-underline text-[15px] hover:text-[#2563eb]">Beranda</a>
+    <a href="#keahlian" class="font-bold text-[#0f0f0f] no-underline text-[15px] hover:text-[#2563eb]">Keahlian</a>
+    <a href="#program" class="font-bold text-[#0f0f0f] no-underline text-[15px] hover:text-[#2563eb]">Program</a>
+    <a href="#pendaftaran" class="font-bold text-[#0f0f0f] no-underline text-[15px] hover:text-[#2563eb]">Pendaftaran</a>
+  </nav>
+
+  <!-- Hamburger -->
+  <div class="hamburger w-10 h-10 flex flex-col justify-center gap-[5px] cursor-pointer p-[5px] flex-shrink-0" id="hamburger" onclick="toggleMenu()">
+    <span class="block h-[3px] bg-[#0f0f0f] rounded-sm w-full transition-all duration-300"></span>
+    <span class="block h-[3px] bg-[#0f0f0f] rounded-sm w-full transition-all duration-300"></span>
+    <span class="block h-[3px] bg-[#0f0f0f] rounded-sm w-full transition-all duration-300"></span>
+  </div>
+</nav>
+
+<!-- Mobile Nav Menu -->
+<div class="nav-menu-mobile hidden fixed top-[60px] left-0 right-0 bg-white z-[99] p-4 shadow-[0_4px_20px_rgba(0,0,0,0.1)] border-b-2 border-[#111827] max-h-[calc(100vh-60px)] overflow-y-auto" id="navMenu">
+  <a href="#beranda" onclick="closeMenu()" class="block py-[14px] px-3 font-bold text-[15px] text-[#0f0f0f] no-underline border-b border-gray-200 hover:text-[#2563eb]">Beranda</a>
+  <a href="#keahlian" onclick="closeMenu()" class="block py-[14px] px-3 font-bold text-[15px] text-[#0f0f0f] no-underline border-b border-gray-200 hover:text-[#2563eb]">Keahlian</a>
+  <a href="#program" onclick="closeMenu()" class="block py-[14px] px-3 font-bold text-[15px] text-[#0f0f0f] no-underline border-b border-gray-200 hover:text-[#2563eb]">Program</a>
+  <a href="#pendaftaran" onclick="closeMenu()" class="block py-[14px] px-3 font-bold text-[15px] text-[#0f0f0f] no-underline border-b border-gray-200 hover:text-[#2563eb]">Pendaftaran</a>
+</div>
+
+<!-- HERO SECTION -->
+<section class="relative overflow-hidden" id="beranda" style="background: linear-gradient(160deg, #e8f0ff 0%, #f5f8ff 60%, #dce9ff 100%);">
+  <div class="hex-bg"></div>
+  <!-- Floating shapes -->
+  <div class="absolute z-[1] w-[60px] h-[60px] bg-[#2563eb] left-[-15px] top-[140px]" style="border-radius:50% 20% 50% 20%;transform:rotate(30deg);"></div>
+  <div class="absolute z-[1] w-[45px] h-[45px] bg-[#2563eb] rounded-full left-[10px] top-[320px] opacity-70"></div>
+  <div class="absolute z-[1] w-[70px] h-[35px] bg-[#2563eb] right-[-10px] top-[160px]" style="border-radius:50% 10% 50% 10%;transform:rotate(-20deg);"></div>
+  <div class="absolute z-[1] w-[55px] h-[30px] bg-[#bfdbfe] rounded-full right-[30px] top-[220px] opacity-80"></div>
+  <div class="absolute z-[1] w-[90px] h-[50px] bg-[#2563eb] left-[5px] bottom-[200px] opacity-80" style="border-radius:50% 20% 60% 20%;transform:rotate(15deg);"></div>
+  <div class="absolute z-[1] w-[70px] h-[40px] bg-[#2563eb] right-[10px] bottom-[140px]" style="border-radius:30% 60% 20% 50%;transform:rotate(-30deg);"></div>
+  <div class="absolute z-[1] w-[50px] h-[50px] bg-[#bfdbfe] left-[50%] bottom-[80px] opacity-60" style="border-radius:50% 20% 50% 20%;transform:rotate(45deg);"></div>
+
+  <div class="relative z-[2] px-4 pt-5 pb-8 md:px-8 md:pt-10 md:pb-[50px] lg:px-10 lg:pt-[50px] lg:pb-[60px] max-w-[1200px] mx-auto">
+    <div class="md:grid md:grid-cols-2 md:gap-8 md:items-start">
+      <!-- Left -->
+      <div>
+        <div class="inline-block border border-[#111827] rounded-[20px] px-[18px] py-[6px] text-xs font-semibold text-[#2563eb] tracking-[0.5px] bg-white mb-4">SMPB 2026/2027</div>
+        <div class="border-2 border-[#111827] bg-white/85 rounded-lg px-4 pt-[14px] pb-4 mb-[18px]">
+          <h1 class="font-poppins text-[22px] md:text-[32px] lg:text-[38px] font-extrabold leading-[1.3] text-[#0f0f0f] mb-2">Selamat Datang di Sekolah Kami</h1>
+          <p class="text-[13px] md:text-[15px] text-[#374151] leading-[1.5]">Membentuk generasi berkarakter, berprestasi, dan berwawasan global.</p>
+        </div>
+        <div class="md:flex md:gap-[14px]">
+          <a href="#pendaftaran" class="flex items-center justify-center w-full md:flex-1 bg-[#4f46e5] text-white font-poppins text-[15px] md:text-[14px] font-semibold text-center py-[14px] md:py-3 md:px-5 rounded-[10px] no-underline mb-[10px] md:mb-0 min-h-[44px] tracking-[0.3px] hover:bg-[#4338ca] transition-colors duration-200">Daftar Sekarang</a>
+          <a href="#keunggulan" class="flex items-center justify-center w-full md:flex-1 bg-[#6d28d9] text-white font-poppins text-[15px] md:text-[14px] font-semibold text-center py-[14px] md:py-3 md:px-5 rounded-[10px] no-underline mb-5 md:mb-0 min-h-[44px] tracking-[0.3px] hover:bg-[#5b21b6] transition-colors duration-200">Pelajari Lebih Lanjut</a>
+        </div>
+      </div>
+      <!-- Right / Slider -->
+      <div>
+        <div class="relative rounded-[14px] overflow-hidden mb-4">
+          <div class="flex slider-track" id="sliderTrack">
+            <!-- Slide 1 -->
+            <div class="min-w-full h-[180px] md:h-[280px] relative flex items-center justify-center flex-col text-white" style="background: linear-gradient(135deg, #1e3a8a, #2563eb);">
+              <img src="images/gallery/GERBANG.jpeg" alt="Gerbang SMK Budi Bakti" class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute bottom-5 right-0 bg-[#fef3c7] border-2 border-[#f59e0b] px-3 py-2 rounded-l-lg text-[9px] font-bold text-[#92400e] max-w-[160px] leading-[1.4] text-left z-[2]">SPMB<br>Sistem Penerimaan Murid Baru<br>TAHUN 2026-2027<br><strong>SMK BUDI BAKTI CIWIDEY</strong></div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="min-w-full h-[180px] md:h-[280px] relative flex items-center justify-center flex-col text-white" style="background: linear-gradient(135deg, #1e3a8a, #3b82f6);">
+              <img src="images/gallery/SUASANA.jpeg" alt="Suasana Sekolah" class="absolute inset-0 w-full h-full object-cover opacity-50">
+              <div class="relative z-[2] text-center px-5">
+                <div class="font-extrabold text-xs tracking-[0.5px] text-center z-[2] [text-shadow:1px_1px_4px_rgba(0,0,0,0.5)]">SMK BUDI BAKTI CIWIDEY</div>
+                <div class="text-[10px] opacity-85 mt-1 z-[2] relative">Pendidikan Berkualitas untuk Masa Depan</div>
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="min-w-full h-[180px] md:h-[280px] relative flex items-center justify-center flex-col text-white" style="background: linear-gradient(135deg, #312e81, #4f46e5);">
+              <img src="images/gallery/PRESTASI.jpeg" alt="Prestasi Siswa" class="absolute inset-0 w-full h-full object-cover opacity-50">
+              <div class="relative z-[2] text-center px-5">
+                <div class="font-extrabold text-xs tracking-[0.5px] [text-shadow:1px_1px_4px_rgba(0,0,0,0.5)]">PRESTASI UNGGUL</div>
+                <div class="text-[10px] opacity-85 mt-1">Berprestasi di Tingkat Nasional</div>
+              </div>
+            </div>
+            <!-- Slide 4 -->
+            <div class="min-w-full h-[180px] md:h-[280px] relative flex items-center justify-center flex-col text-white" style="background: linear-gradient(135deg, #065f46, #059669);">
+              <img src="images/gallery/LINGKUNGAN.jpeg" alt="Lingkungan Sekolah" class="absolute inset-0 w-full h-full object-cover opacity-50">
+              <div class="relative z-[2] text-center px-5">
+                <div class="font-extrabold text-xs tracking-[0.5px] [text-shadow:1px_1px_4px_rgba(0,0,0,0.5)]">BERWAWASAN GLOBAL</div>
+                <div class="text-[10px] opacity-85 mt-1">Generasi Berkarakter & Kompeten</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Dots -->
+        <div class="flex justify-center gap-2 mb-6" id="sliderDots">
+          <div class="dot w-[10px] h-[10px] rounded-full bg-[#bfdbfe] cursor-pointer active" onclick="goToSlide(0)"></div>
+          <div class="dot w-[10px] h-[10px] rounded-full bg-[#bfdbfe] cursor-pointer" onclick="goToSlide(1)"></div>
+          <div class="dot w-[10px] h-[10px] rounded-full bg-[#bfdbfe] cursor-pointer" onclick="goToSlide(2)"></div>
+          <div class="dot w-[10px] h-[10px] rounded-full bg-[#bfdbfe] cursor-pointer" onclick="goToSlide(3)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN / FEATURES SECTION -->
+<section class="relative overflow-hidden px-4 py-7 md:px-7 md:py-9" id="keunggulan" style="background: linear-gradient(160deg, #e8f0ff 0%, #f5f8ff 50%, #dce9ff 100%);">
+  <div class="hex-pattern"></div>
+  <div class="absolute pointer-events-none w-[70px] h-[40px] bg-[#2563eb] left-[-10px] top-[80px] opacity-70" style="border-radius:50% 20% 50% 20%;transform:rotate(20deg);"></div>
+  <div class="absolute pointer-events-none w-[55px] h-[30px] bg-[#2563eb] right-[5px] top-[160px] opacity-80" style="border-radius:50% 20% 50% 20%;transform:rotate(-25deg);"></div>
+  <div class="absolute pointer-events-none w-[80px] h-[45px] bg-[#bfdbfe] left-[20px] bottom-[60px] rounded-full" style="transform:rotate(10deg);"></div>
+  <div class="absolute pointer-events-none w-[60px] h-[35px] bg-[#2563eb] right-[15px] bottom-[100px] opacity-60" style="border-radius:40% 60% 40% 60%;transform:rotate(-15deg);"></div>
+
+  <div class="max-w-[1200px] mx-auto relative z-[2] md:grid md:grid-cols-2 md:gap-[18px] lg:grid-cols-4">
+    <!-- Card 1 -->
+    <div class="bg-white border-2 border-[#111827] rounded-xl p-[14px] flex items-center gap-3 mb-4 md:mb-0 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+      <div class="w-14 h-14 min-w-[56px] bg-[#dbeafe] rounded-xl flex items-center justify-center">
+        <svg class="w-7 h-7 fill-[#2563eb]" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18V17l7 4 7-4v-3.82L12 17l-7-3.82z"/></svg>
+      </div>
+      <div class="flex-1">
+        <div class="font-poppins text-xs font-extrabold tracking-[0.3px] mb-[3px] uppercase">PENDIDIKAN BERKUALITAS</div>
+        <div class="text-xs text-[#374151] leading-[1.4]">Kurikulum Berbasis kompentensi dan karakter untuk masa depan cerah.</div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="bg-white border-2 border-[#111827] rounded-xl p-[14px] flex items-center gap-3 mb-4 md:mb-0 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+      <div class="w-14 h-14 min-w-[56px] bg-[#dbeafe] rounded-xl flex items-center justify-center">
+        <svg class="w-7 h-7 fill-[#2563eb]" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      </div>
+      <div class="flex-1">
+        <div class="font-poppins text-xs font-extrabold tracking-[0.3px] mb-[3px] uppercase">GURU PROFESIONAL</div>
+        <div class="text-xs text-[#374151] leading-[1.4]">Tenaga pendidikan berpengalaman dan berdedikasi tinggi.</div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="bg-white border-2 border-[#111827] rounded-xl p-[14px] flex items-center gap-3 mb-4 md:mb-0 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+      <div class="w-14 h-14 min-w-[56px] bg-[#dbeafe] rounded-xl flex items-center justify-center">
+        <svg class="w-7 h-7 fill-[#2563eb]" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94C8.02 15.16 10.28 17 13 17v2H9v2h6v-2h-4v-2c2.72 0 4.98-1.84 5.61-4.06C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.86 10.4 5 9.3 5 8zm14 0c0 1.3-.86 2.4-2 2.82V7h2v1z"/></svg>
+      </div>
+      <div class="flex-1">
+        <div class="font-poppins text-xs font-extrabold tracking-[0.3px] mb-[3px] uppercase">PRESTASI UNGGUL</div>
+        <div class="text-xs text-[#374151] leading-[1.4]">Berbagai prestasi akademik dan non-akademik tingkat nasional.</div>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="bg-white border-2 border-[#111827] rounded-xl p-[14px] flex items-center gap-3 mb-0 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+      <div class="w-14 h-14 min-w-[56px] bg-[#dbeafe] rounded-xl flex items-center justify-center">
+        <svg class="w-7 h-7 fill-[#2563eb]" viewBox="0 0 24 24"><path d="M17 11V3H7v4H3v14h8v-4h2v4h8V11h-4zM7 19H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5v-2h2v2zm4 4H9v-2h2v2zm0-4H9v-2h2v2zm0-4H9V7h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg>
+      </div>
+      <div class="flex-1">
+        <div class="font-poppins text-xs font-extrabold tracking-[0.3px] mb-[3px] uppercase">FASILITAS LENGKAP</div>
+        <div class="text-xs text-[#374151] leading-[1.4]">Fasilitas modern dan lingkungan belajar yang nyaman.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM KEAHLIAN -->
+<section class="relative overflow-hidden px-4 py-7 md:px-7 md:py-9" id="keahlian" style="background: linear-gradient(160deg, #e8f0ff 0%, #f5f8ff 50%, #dce9ff 100%);">
+  <div class="hex-pattern"></div>
+  <div class="absolute pointer-events-none w-[80px] h-[45px] bg-[#2563eb] right-[-10px] top-[120px] opacity-70" style="border-radius:50% 20%;transform:rotate(-20deg);"></div>
+  <div class="absolute pointer-events-none w-[65px] h-[35px] bg-[#2563eb] left-[5px] top-[250px] opacity-70" style="border-radius:30% 60%;transform:rotate(15deg);"></div>
+  <div class="absolute pointer-events-none w-[70px] h-[38px] bg-[#bfdbfe] right-[20px] bottom-[200px] rounded-full" style="transform:rotate(-10deg);"></div>
+  <div class="absolute pointer-events-none w-[55px] h-[30px] bg-[#2563eb] left-[15px] bottom-[120px] opacity-60" style="border-radius:40% 60%;transform:rotate(25deg);"></div>
+
+  <div class="max-w-[1200px] mx-auto relative z-[2]">
+    <div class="inline-block border-[2.5px] border-[#111827] rounded-xl px-4 py-2 mb-5">
+      <h2 class="font-poppins text-[18px] md:text-[22px] font-extrabold">Program Keahlian</h2>
+    </div>
+    <div class="grid gap-[18px] md:grid-cols-3">
+      <!-- RPPLG -->
+      <div class="grid gap-3">
+        <div class="rounded-[14px] overflow-hidden min-h-[180px] bg-gradient-to-br from-[#c7d2fe] to-[#a5b4fc]">
+          <img src="images/programs/RPL-MODEL.jpeg" alt="Pengembangan Perangkat Lunak dan Gim" class="w-full h-full object-cover block">
+        </div>
+        <div class="bg-white border-2 border-[#111827] rounded-[10px] p-3 flex flex-col justify-center items-center text-center">
+          <div class="font-poppins text-xs font-extrabold uppercase mb-1 tracking-[0.2px]">Pemrograman Perangkat Lunak & Gim (PPLG)</div>
+          <div class="text-[11px] text-[#374151] leading-[1.4]">Fokus pada rekayasa perangkat lunak, pembuatan aplikasi web, dan mobile berbasis standar industri modern.</div>
+        </div>
+      </div>
+      <!-- DKV -->
+      <div class="grid gap-3">
+        <div class="rounded-[14px] overflow-hidden min-h-[180px] bg-gradient-to-br from-[#c7d2fe] to-[#a5b4fc]">
+          <img src="images/programs/DKV-MODEL.jpeg" alt="Desain Komunikasi Visual" class="w-full h-full object-cover block">
+        </div>
+        <div class="bg-white border-2 border-[#111827] rounded-[10px] p-3 flex flex-col justify-center items-center text-center">
+          <div class="font-poppins text-xs font-extrabold uppercase mb-1 tracking-[0.2px]">Desain Komunikasi Visual (DKV)</div>
+          <div class="text-[11px] text-[#374151] leading-[1.4]">Mempelajari aspek kreativitas visual, desain grafis modern, ilustrasi digital, dan media interaktif.</div>
+        </div>
+      </div>
+      <!-- BDP -->
+      <div class="grid gap-3">
+        <div class="rounded-[14px] overflow-hidden min-h-[180px] bg-gradient-to-br from-[#c7d2fe] to-[#a5b4fc]">
+          <img src="images/programs/BDP-MODEL.jpeg" alt="Bisnis Ritel & Pemasaran" class="w-full h-full object-cover block">
+        </div>
+        <div class="bg-white border-2 border-[#111827] rounded-[10px] p-3 flex flex-col justify-center items-center text-center">
+          <div class="font-poppins text-xs font-extrabold uppercase mb-1 tracking-[0.2px]">Bisnis Ritel & Pemasaran (BRP)</div>
+          <div class="text-[11px] text-[#374151] leading-[1.4]">Membekali keterampilan manajemen bisnis ritel, strategi pemasaran digital, dan kewirausahaan berbasis data.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM UNGGULAN -->
+<section class="relative overflow-hidden px-4 py-7 md:px-7 md:py-9" id="program" style="background: linear-gradient(160deg, #e8f0ff 0%, #f5f8ff 50%, #dce9ff 100%);">
+  <div class="hex-pattern"></div>
+  <div class="absolute pointer-events-none w-[80px] h-[45px] bg-[#2563eb] right-[-10px] top-[120px] opacity-70" style="border-radius:50% 20%;transform:rotate(-20deg);"></div>
+  <div class="absolute pointer-events-none w-[65px] h-[35px] bg-[#2563eb] left-[5px] top-[250px] opacity-70" style="border-radius:30% 60%;transform:rotate(15deg);"></div>
+  <div class="absolute pointer-events-none w-[70px] h-[38px] bg-[#bfdbfe] right-[20px] bottom-[200px] rounded-full" style="transform:rotate(-10deg);"></div>
+  <div class="absolute pointer-events-none w-[55px] h-[30px] bg-[#2563eb] left-[15px] bottom-[120px] opacity-60" style="border-radius:40% 60%;transform:rotate(25deg);"></div>
+
+  <div class="max-w-[1200px] mx-auto relative z-[2]">
+    <div class="inline-block border-[2.5px] border-[#111827] rounded-xl px-4 py-2 mb-5">
+      <h2 class="font-poppins text-[18px] md:text-[22px] font-extrabold">Program Unggulan</h2>
+    </div>
+    <div class="lg:grid lg:grid-cols-3 lg:gap-5" id="programsGrid">
+      <!-- Akademik -->
+      <div class="grid grid-cols-2 gap-[10px] items-center mb-6 lg:flex lg:flex-col lg:mb-0">
+        <div class="rounded-[10px] overflow-hidden h-[120px] md:h-[160px] lg:h-[180px] bg-gradient-to-br from-[#c7d2fe] to-[#a5b4fc]">
+          <img src="images/programs/AKADEMIK.jpeg" alt="Program Akademik" class="w-full h-full object-cover">
+        </div>
+        <div class="bg-white border-2 border-[#111827] rounded-[10px] p-3 h-[120px] md:h-[160px] lg:h-auto lg:flex-1 flex flex-col justify-center items-center text-center">
+          <div class="font-poppins text-xs md:text-[13px] lg:text-[15px] font-extrabold uppercase mb-1 tracking-[0.2px]">AKADEMIK</div>
+          <div class="text-[11px] md:text-xs lg:text-[13px] text-[#374151] leading-[1.4]">Program pembelajaran unggulan untuk mengembangkan potensi akademik siswa.</div>
+        </div>
+      </div>
+      <!-- Ekstrakulikuler -->
+      <div class="grid grid-cols-2 gap-[10px] items-center mb-6 lg:flex lg:flex-col lg:mb-0">
+        <div class="rounded-[10px] overflow-hidden h-[120px] md:h-[160px] lg:h-[180px] bg-gradient-to-br from-[#c7d2fe] to-[#a5b4fc]">
+          <img src="images/programs/EKSTRAKULIKULER.jpeg" alt="Program Ekstrakurikuler" class="w-full h-full object-cover">
+        </div>
+        <div class="bg-white border-2 border-[#111827] rounded-[10px] p-3 h-[120px] md:h-[160px] lg:h-auto lg:flex-1 flex flex-col justify-center items-center text-center">
+          <div class="font-poppins text-xs md:text-[13px] lg:text-[15px] font-extrabold uppercase mb-1 tracking-[0.2px]">EKSTRAKULIKULER</div>
+          <div class="text-[11px] md:text-xs lg:text-[13px] text-[#374151] leading-[1.4]">Beragam kegiatan ekstrakulikuler untuk mengembangkan minat dan bakat.</div>
+        </div>
+      </div>
+      <!-- Pengembangan Karakter -->
+      <div class="grid grid-cols-2 gap-[10px] items-center mb-0 lg:flex lg:flex-col">
+        <div class="rounded-[10px] overflow-hidden h-[120px] md:h-[160px] lg:h-[180px] bg-gradient-to-br from-[#c7d2fe] to-[#a5b4fc]">
+          <img src="images/programs/PENGEMBANGAN.jpeg" alt="Program Pengembangan Karakter" class="w-full h-full object-cover">
+        </div>
+        <div class="bg-white border-2 border-[#111827] rounded-[10px] p-3 h-[120px] md:h-[160px] lg:h-auto lg:flex-1 flex flex-col justify-center items-center text-center">
+          <div class="font-poppins text-xs md:text-[13px] lg:text-[15px] font-extrabold uppercase mb-1 tracking-[0.2px]">PENGEMBANGAN KARAKTER</div>
+          <div class="text-[11px] md:text-xs lg:text-[13px] text-[#374151] leading-[1.4]">Program pembinaan karakter dan kepemimpinan untuk membentuk pribadi unggul.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALUR PENDAFTARAN -->
+<section class="relative overflow-hidden px-4 py-7 md:px-7 md:py-9" id="pendaftaran" style="background: linear-gradient(160deg, #e8f0ff 0%, #f5f8ff 50%, #dce9ff 100%);">
+  <div class="hex-pattern"></div>
+  <div class="absolute pointer-events-none w-[55px] h-[30px] bg-[#2563eb] right-[5px] top-[100px] opacity-60 rounded-full" style="transform:rotate(-20deg);"></div>
+  <div class="absolute pointer-events-none w-[65px] h-[35px] bg-[#bfdbfe] left-[-5px] top-[300px]" style="border-radius:40% 60%;transform:rotate(15deg);"></div>
+
+  <div class="max-w-[1200px] mx-auto relative z-[2]">
+    <div class="inline-block border-[2.5px] border-[#111827] rounded-xl px-4 py-2 mb-5">
+      <h2 class="font-poppins text-[18px] md:text-[22px] font-extrabold">Alur Pendaftaran SPMB</h2>
+    </div>
+
+    <div class="md:grid md:grid-cols-2 md:gap-[14px] lg:grid-cols-3">
+      <!-- Step 1 -->
+      <div class="flex items-start gap-3 mb-[14px] md:mb-0">
+        <div class="w-12 h-12 min-w-[48px] rounded-full bg-[#bfdbfe] flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 fill-[#2563eb]" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+        <div class="flex-1 bg-white border-2 border-[#111827] rounded-[10px] px-3 py-[10px]">
+          <div class="font-poppins text-[13px] font-extrabold mb-[2px]">1. Buat Akun</div>
+          <div class="text-xs text-[#374151] leading-[1.4]">Daftar akun pendaftaran secara online.</div>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="flex items-start gap-3 mb-[14px] md:mb-0">
+        <div class="w-12 h-12 min-w-[48px] rounded-full bg-[#bfdbfe] flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 fill-[#2563eb]" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        </div>
+        <div class="flex-1 bg-white border-2 border-[#111827] rounded-[10px] px-3 py-[10px]">
+          <div class="font-poppins text-[13px] font-extrabold mb-[2px]">2. Isi Formulir</div>
+          <div class="text-xs text-[#374151] leading-[1.4]">Lengkapi data diri dan unggah berkas.</div>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="flex items-start gap-3 mb-[14px] md:mb-0">
+        <div class="w-12 h-12 min-w-[48px] rounded-full bg-[#bfdbfe] flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 fill-[#2563eb]" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <div class="flex-1 bg-white border-2 border-[#111827] rounded-[10px] px-3 py-[10px]">
+          <div class="font-poppins text-[13px] font-extrabold mb-[2px]">3. Verifikasi</div>
+          <div class="text-xs text-[#374151] leading-[1.4]">Verifikasi berkas oleh tim sekolah.</div>
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div class="flex items-start gap-3 mb-[14px] md:mb-0">
+        <div class="w-12 h-12 min-w-[48px] rounded-full bg-[#bfdbfe] flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 fill-[#2563eb]" viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>
+        </div>
+        <div class="flex-1 bg-white border-2 border-[#111827] rounded-[10px] px-3 py-[10px]">
+          <div class="font-poppins text-[13px] font-extrabold mb-[2px]">4. Pengumuman</div>
+          <div class="text-xs text-[#374151] leading-[1.4]">Lihat hasil seksi di akun pendaftaran.</div>
+        </div>
+      </div>
+      <!-- Step 5 -->
+      <div class="flex items-start gap-3 mb-0">
+        <div class="w-12 h-12 min-w-[48px] rounded-full bg-[#bfdbfe] flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 fill-[#2563eb]" viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>
+        </div>
+        <div class="flex-1 bg-white border-2 border-[#111827] rounded-[10px] px-3 py-[10px]">
+          <div class="font-poppins text-[13px] font-extrabold mb-[2px]">5. Daftar Ulang</div>
+          <div class="text-xs text-[#374151] leading-[1.4]">Lakukan Daftar ulang sesuai ketentuan.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="bg-[#bfdbfe] rounded-[14px] p-4 mt-5 flex flex-col md:flex-row md:items-center gap-[10px] md:gap-[14px] md:p-5">
+      <div class="flex items-start gap-[10px] md:flex-1">
+        <div class="text-[36px] md:text-[40px] leading-none flex-shrink-0">📢</div>
+        <div class="flex-1">
+          <div class="font-poppins text-[13px] md:text-[14px] font-extrabold leading-[1.3] mb-[2px]">Pendaftaran SPMB 2026/2027<br>Telah Dibuka</div>
+          <div class="text-[11px] md:text-xs text-[#374151] leading-[1.4]">Daftar Sekarang Dan Jadilah Siswa Hebat di SMK BUDI BAKTI CIWIDEY</div>
+        </div>
+      </div>
+      <a href="#" class="flex items-center justify-center w-full md:w-auto bg-[#3730a3] text-white font-poppins text-[14px] font-bold text-center px-0 md:px-8 py-3 rounded-[30px] no-underline min-h-[44px] hover:bg-[#312e81] transition-colors duration-200">Daftar Sekarang</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-white border-t-2 border-[#111827] px-4 py-4 flex items-center justify-between flex-wrap gap-[10px]">
+  <div class="flex items-center gap-2 flex-1">
+    <div class="w-9 h-9 bg-[#1d4ed8] rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden">
+      <img src="images/logo/BBC.png" alt="SMK Budi Bakti" class="w-full h-full object-contain rounded-full">
+    </div>
+    <div class="font-poppins font-extrabold text-[11px] leading-[1.2]">SMK BUDI BAKTI<br>CIWIDEY</div>
+  </div>
+  <div class="footer-socials flex items-center gap-4 flex-shrink-0">
+    <a href="#" title="Facebook" class="flex items-center justify-center text-[#0f0f0f] no-underline transition-all duration-200">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+    <a href="#" title="Instagram" class="flex items-center justify-center text-[#0f0f0f] no-underline transition-all duration-200">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a href="#" title="YouTube" class="flex items-center justify-center text-[#0f0f0f] no-underline transition-all duration-200">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('touchmove', function(e) {
+    if (e.scale !== 1) e.preventDefault();
+  }, false);
+
+  // === HAMBURGER MENU ===
+  function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const btn = document.getElementById('hamburger');
+    const isOpen = menu.classList.contains('!block');
+    menu.classList.toggle('!block', !isOpen);
+    menu.classList.toggle('hidden', isOpen);
+    btn.classList.toggle('open', !isOpen);
+    document.body.style.overflow = !isOpen ? 'hidden' : '';
+  }
+
+  function closeMenu() {
+    const menu = document.getElementById('navMenu');
+    const btn = document.getElementById('hamburger');
+    menu.classList.remove('!block');
+    menu.classList.add('hidden');
+    btn.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('navMenu');
+    const btn = document.getElementById('hamburger');
+    if (!menu.contains(e.target) && !btn.contains(e.target) && menu.classList.contains('!block')) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeMenu();
+  });
+
+  // === SLIDER ===
+  let currentSlide = 0;
+  const totalSlides = 4;
+  let autoSlideTimer;
+
+  function goToSlide(index) {
+    currentSlide = Math.max(0, Math.min(index, totalSlides - 1));
+    document.getElementById('sliderTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  function nextSlide() { goToSlide((currentSlide + 1) % totalSlides); }
+  function prevSlide() { goToSlide((currentSlide - 1 + totalSlides) % totalSlides); }
+  function startAutoSlide() { autoSlideTimer = setInterval(nextSlide, 4000); }
+  function stopAutoSlide() { clearInterval(autoSlideTimer); }
+
+  let touchStartX = 0, touchStartY = 0;
+
+  document.querySelector('#sliderTrack').parentElement.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    stopAutoSlide();
+  }, false);
+
+  document.querySelector('#sliderTrack').parentElement.addEventListener('touchend', e => {
+    const dx = touchStartX - e.changedTouches[0].clientX;
+    const dy = touchStartY - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+      dx > 0 ? nextSlide() : prevSlide();
+    }
+    startAutoSlide();
+  }, false);
+
+  startAutoSlide();
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        closeMenu();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .program-item, .alur-step').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  function setViewportHeight() {
+    document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
+  }
+  setViewportHeight();
+  window.addEventListener('resize', setViewportHeight);
+</script>
+</body>
+</html>
